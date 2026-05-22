@@ -11,10 +11,19 @@ document.addEventListener("DOMContentLoaded", () => {
   let slideInterval;
 
   // --- SLIDER PRINCIPAL ---
+  /**
+   * Define a largura do container do slider conforme a quantidade de slides.
+   * @returns {void}
+   */
   const setSliderWidth = () => {
     sliderContainer.style.width = `${100 * slides.length}vw`;
   }
 
+  /**
+   * Exibe o slide indicado e atualiza o estado dos pontos de navegação.
+   * @param {number} index - Índice do slide a ser exibido.
+   * @returns {void}
+   */
   const showSlide = (index) => {
     const slideWidth = window.innerWidth;
     sliderContainer.style.marginLeft = `-${slideWidth * index}px`;
@@ -24,6 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   };
 
+  /**
+   * Avança para o próximo slide em loop.
+   * @returns {void}
+   */
   const nextSlide = () => {
     currentSlide = (currentSlide + 1) % slides.length;
     showSlide(currentSlide);
@@ -78,6 +91,10 @@ document.addEventListener("DOMContentLoaded", () => {
     handleSwipe();
   });
 
+  /**
+   * Interpreta o gesto de swipe horizontal e navega entre slides.
+   * @returns {void}
+   */
   const handleSwipe = () => {
     const swipeThreshold = 50;
     const diffX = endX - startX;

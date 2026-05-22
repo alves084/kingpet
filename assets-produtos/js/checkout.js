@@ -1,6 +1,13 @@
 // ===============================
 // GERAR MENSAGEM
 // ===============================
+/**
+ * Monta a mensagem formatada do pedido para envio via WhatsApp.
+ * @param {string} nome - Nome do cliente.
+ * @param {string} telefone - Telefone do cliente.
+ * @param {Array<Object>} carrinho - Itens do carrinho (id, size, qt).
+ * @returns {string} Texto da mensagem com quebras de linha codificadas (%0A).
+ */
 function gerarMensagem(nome, telefone, carrinho) {
   let mensagem = `*NOVO PEDIDO*%0A%0A`;
 

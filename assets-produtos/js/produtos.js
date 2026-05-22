@@ -2,7 +2,18 @@ let cart = [];
 let modalQt = 1;
 let modalKey = 0;
 
+/**
+ * Seleciona o primeiro elemento que corresponde ao seletor CSS.
+ * @param {string} el - Seletor CSS.
+ * @returns {Element|null} Elemento encontrado ou null.
+ */
 const c = (el) => document.querySelector(el);
+
+/**
+ * Seleciona todos os elementos que correspondem ao seletor CSS.
+ * @param {string} el - Seletor CSS.
+ * @returns {NodeList} Lista de elementos encontrados.
+ */
 const cs = (el) => document.querySelectorAll(el);
 
 //LISTAGENS DAS PIZZAS
@@ -58,7 +69,12 @@ pizzaJson.map((item, index) => {
     c('.pizza-area').append(pizzaItem);
 });
 
-// Função para renderizar tamanhos dinamicamente
+/**
+ * Renderiza as opções de tamanho do produto no modal e vincula a seleção de preço.
+ * @param {Object} product - Objeto do produto com array `sizes`.
+ * @param {number} defaultSizeIndex - Índice do tamanho selecionado por padrão.
+ * @returns {void}
+ */
 function renderSizes(product, defaultSizeIndex) {
     const sizesContainer = c('.pizzaInfo--sizes');
     sizesContainer.innerHTML = '';
@@ -95,6 +111,10 @@ function renderSizes(product, defaultSizeIndex) {
 }
 
 //MODAL EVENTS
+/**
+ * Fecha o modal do produto com animação de opacidade.
+ * @returns {void}
+ */
 function closeModal() {
     c('.pizzaWindowArea').style.opacity = 0;
     setTimeout(() => {
@@ -149,6 +169,10 @@ c('.menu-closer').addEventListener('click', () => {
 
 //FUNCTION CART
 
+/**
+ * Atualiza o contador, a lista lateral do carrinho e os totais no checkout.
+ * @returns {void}
+ */
 function updateCart(){
     c('.menu-openner span').innerHTML = cart.length;
 

@@ -3,6 +3,10 @@ const cartContainer = document.getElementById('cartContainer');
 
 let carrinho = JSON.parse(localStorage.getItem('cart')) || [];
 
+/**
+ * Renderiza os itens do carrinho no DOM a partir do localStorage.
+ * @returns {void}
+ */
 function renderCarrinho() {
 
   cartContainer.innerHTML = '';
@@ -30,6 +34,11 @@ function renderCarrinho() {
   });
 }
 
+/**
+ * Remove um item do carrinho pelo índice e atualiza a exibição.
+ * @param {number} index - Posição do item no array do carrinho.
+ * @returns {void}
+ */
 function removerItem(index) {
   carrinho.splice(index, 1);
   localStorage.setItem('cart', JSON.stringify(carrinho));

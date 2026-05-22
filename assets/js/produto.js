@@ -1,3 +1,8 @@
+/**
+ * Atualiza a imagem principal do produto conforme a miniatura clicada.
+ * @param {HTMLImageElement} el - Elemento de imagem cuja URL será exibida na área principal.
+ * @returns {void}
+ */
 function changeImage(el) {
   document.getElementById("mainImage").src = el.src;
 }
@@ -122,6 +127,10 @@ document.getElementById('minus').addEventListener('click', () => {
 });
 
 
+/**
+ * Calcula e exibe o preço total com base no tamanho selecionado e na quantidade.
+ * @returns {void}
+ */
 function calculateTotalPrice() {
   if (!tamanhoSelecionado) return;
 
